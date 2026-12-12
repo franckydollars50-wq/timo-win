@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMO WIN</title>
+<style>
+body{background:#0a0a0a;color:white;font-family:Arial;text-align:center;padding:20px;margin:0}
+h1{color:#FFD700;font-size:42px;margin-top:30px}
+.box{background:#1a1a1a;border:2px solid #FFD700;border-radius:15px;padding:20px;max-width:400px;margin:20px auto}
+button{background:#FFD700;color:black;border:none;padding:15px 25px;font-size:18px;font-weight:bold;border-radius:10px;width:100%;margin:8px 0}
+input{width:90%;padding:12px;font-size:18px;border-radius:10px;border:none;text-align:center;margin:10px 0}
+#result{font-size:28px;margin:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>⭐ TIMO WIN ⭐</h1>
+<p>Le jeu qui paie - Ebolowa 🇨🇲</p>
+<div class="box">
+<p>💰 SOLDE: <b id="solde">5000</b> FCFA</p>
+<p>Mise (FCFA):</p>
+<input type="number" id="mise" value="500">
+<button onclick="jouer()">🎰 JOUER</button>
+<div id="result">Bonne chance !</div>
+<button onclick="recharger()">➕ +5000 FCFA GRATUIT</button>
+</div>
+<p>WhatsApp: +237 652 34 82 00</p>
+<script>
+let solde=5000;
+function jouer(){
+let mise=parseInt(document.getElementById('mise').value);
+if(mise>solde){document.getElementById('result').innerHTML="❌ Pas assez de solde !";return;}
+if(mise<=0){document.getElementById('result').innerHTML="❌ Mise invalide !";return;}
+let x=Math.random();
+if(x<0.45){solde+=mise*2;document.getElementById('result').innerHTML="🎉 GAGNÉ +"+(mise*2)+" FCFA !";}
+else{solde-=mise;document.getElementById('result').innerHTML="😢 PERDU -"+mise+" FCFA";}
+document.getElementById('solde').innerHTML=solde;
+}
+function recharger(){solde+=5000;document.getElementById('solde').innerHTML=solde;document.getElementById('result').innerHTML="✅ +5000 FCFA ajouté !";}
+</script>
+</body>
+</html>
