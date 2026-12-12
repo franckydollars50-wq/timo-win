@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMO WIN - PATRON</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center;padding:15px}
+.logo{font-size:38px;font-weight:900;color:#facc15}.logo span{color:#22c55e}
+.card-box{background:#1e293b;border-radius:20px;padding:18px;margin:14px 0}
+.balance{font-size:26px;font-weight:bold;color:#facc15}
+button{border:0;border-radius:12px;padding:14px 10px;font-size:15px;font-weight:bold;cursor:pointer;margin:5px;width:90%}
+.green{background:#22c55e;color:white}.blue{background:#3b82f6;color:white}.orange{background:#ff7900;color:white}.purple{background:#a855f7;color:white}.red{background:#ef4444;color:white}.yellow{background:#facc15;color:black}
+input{width:90%;padding:12px;border-radius:10px;border:0;font-size:16px;text-align:center;margin:5px 0}
+small{color:#94a3b8}.regle{background:#facc15;color:black;border-radius:12px;padding:12px;font-weight:bold}
+.bareme{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bareme button{width:100%}
+.cards{display:flex;justify-content:center;gap:10px;margin:15px 0;flex-wrap:wrap}
+.play-card{background:white;color:black;width:70px;height:105px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900}
+.patron-card{background:#facc15;color:black;border:3px solid #22c55e}
+.roue{width:170px;height:170px;border-radius:50%;margin:15px auto;background:conic-gradient(#ef4444 0 10%, #facc15 10% 20%, #22c55e 20% 30%, #3b82f6 30% 40%, #a855f7 40% 50%, #ef4444 50% 60%, #facc15 60% 70%, #22c55e 70% 80%, #3b82f6 80% 90%, #a855f7 90% 100%);border:6px solid white;display:flex;align-items:center;justify-content:center;transition:transform 3s ease}
+.centre{width:55px;height:55px;background:white;color:black;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.mise-btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.mise-btns button{width:auto;padding:10px 16px}
+</style>
+</head>
+<body>
+<div class="logo">TIMO<span> WIN</span></div>
+<p>Joue. Gagne. Retire. - MISE 25F</p>
+<div class="regle">TOI = L'ORDI = LA MAISON<br>JOUEUR DOIT D'ABORD CRÉER UN COMPTE</div>
+
+<div class="card-box" id="boxCompte" style="border:2px solid #facc15">
+<h3>1. CRÉE TON COMPTE D'ABORD 👤</h3>
+<input type="text" id="nomJoueur" placeholder="Ton nom">
+<input type="tel" id="telJoueur" placeholder="Ton numéro WhatsApp / MTN / Orange">
+<input type="password" id="mdpJoueur" placeholder="Crée un mot de passe">
+<button class="yellow" onclick="creerCompte()">✅ CRÉER MON COMPTE + 25F GRATUIT</button>
+<p id="msgCompte"></p>
+<small>Bonus création : 25F gratuit. Sans compte, tu ne peux pas jouer.</small>
+</div>
+
+<div class="card-box" id="boxCompteOk" style="border:2px solid #22c55e">
+<p>Bienvenue <b id="nomAffiche"></b> 👋</p>
+<p>Numéro : <b id="telAffiche"></b></p>
+<p>Solde Joueur : <b id="soldeJoueur">0</b> FCFA</p>
+</div>
+
+<div class="card-box" style="border:2px solid #facc15">
+<div>💰 TA CAISSE PATRON (TOI L'ORDI)</div>
+<div class="balance" id="caisse">0 FCFA</div>
+<p>Commissions : <b id="revCom">0</b> | Ordi Gagné : <b id="revOrdi">0</b></p>
+<p id="msgPatron">En attente de joueurs...</p>
+</div>
+
+<div class="card-box">
+<h3>2. DÉPÔT + BONUS</h3>
+<div class="bareme">
+<button class="blue" onclick="depot(500,500)">500 → 500</button>
+<button class="blue" onclick="depot(1000,1100)">1000 → 1100</button>
+<button class="orange" onclick="depot(2000,2200)">2000 → 2200</button>
+<button class="orange" onclick="depot(5000,5500)">5000 → 5500</button>
+<button class="green" onclick="depot(10000,11500)">10000 → 11500</button>
+<button class="purple" onclick="depot(20000,23000)">20000 → 23000</button>
+</div>
+</div>
+
+<div class="card-box">
+<h3>3. CARTES - 3 JOUEURS + TOI L'ORDI 🎴</h3>
+<p>Mise minimum 25F</p>
+<div class="mise-btns">
+<button class="yellow" onclick="setMise('miseCarte',25)">25F</button>
+<button class="yellow" onclick="setMise('miseCarte',50)">50F</button>
+<button class="yellow" onclick="setMise('miseCarte',100)">100F</button>
+<button class="yellow" onclick="setMise('miseCarte',200)">200F</button>
+<button class="yellow" onclick="setMise('miseCarte',500)">500F</button>
+</div>
+<p>Mise : <input type="number" id="miseCarte" value="25" min="25" step="25" style="width:100px"> FCFA</p>
+<div class="cards">
+<div><div class="play-card" id="c1">?</div><br>JOUEUR 1</div>
+<div><div class="play-card" id="c2">?</div><br>JOUEUR 2</div>
+<div><div class="play-card" id="c3">?</div><br>JOUEUR 3</div>
+<div><div class="play-card patron-card" id="cOrdi">?</div><br>👑 TOI L'ORDI</div>
+</div>
+<button class="green" onclick="jouerCartes()">🎴 DISTRIBUER</button>
+<p id="resCarte"></p>
+</div>
+
+<div class="card-box">
+<h3>4. JEU 2D 🎲</h3>
+<p>Choisis 00-99 : <input type="number" id="num2d" placeholder="Ex: 07" min="0" max="99"></p><br>
+<div class="mise-btns">
+<button class="yellow" onclick="setMise('mise2d',25)">25F</button>
+<button class="yellow" onclick="setMise('mise2d',50)">50F</button>
+<button class="yellow" onclick="setMise('mise2d',100)">100F</button>
+<button class="yellow" onclick="setMise('mise2d',500)">500F</button>
+</div>
+<p>Mise : <input type="number" id="mise2d" value="25" min="25" step="25" style="width:100px"> FCFA</p>
+<button class="green" onclick="jouer2D()">JOUER 2D</button>
+<p id="res2d"></p>
+</div>
+
+<div class="card-box">
+<h3>5. ROUE 🎡</h3>
+<div class="roue" id="roue"><div class="centre" id="centreRoue">?</div></div>
+<input type="number" id="numRoue" placeholder="Chiffre 0-36" min="0" max="36"><br>
+<div class="mise-btns">
+<button class="yellow" onclick="setMise('miseRoue',25)">25F</button>
+<button class="yellow" onclick="setMise('miseRoue',50)">50F</button>
+<button class="yellow" onclick="setMise('miseRoue',100)">100F</button>
+<button class="yellow" onclick="setMise('miseRoue',500)">500F</button>
+</div>
+<p>Mise : <input type="number" id="miseRoue" value="25" min="25" step="25" style="width:100px"> FCFA</p>
+<button class="red" onclick="tournerRoue()">🎡 TOURNER</button>
+<p id="resRoue"></p>
+</div>
+
+<div class="card-box">
+<h3>6. RETRAIT - Tu prends 15%</h3>
+<input type="number" id="montantRetrait" placeholder="Ex: 10000"><br>
+<button class="green" onclick="retrait()">💸 Calculer retrait</button>
+<p id="resRetrait"></p>
+<small>Ex : Tu retires 10000, tu reçois 8500, le patron prend 1500</small>
+</div>
+
+<script>
+let caisse=0, revCom=0, revOrdi=0, soldeJoueur=0, degVal=0, compteCree=false;
+document.getElementById('boxCompteOk').style.display='none';
+function maj(){document.getElementById('caisse').innerText=caisse+' FCFA';document.getElementById('revCom').innerText=revCom;document.getElementById('revOrdi').innerText=revOrdi;document.getElementById('soldeJoueur').innerText=soldeJoueur;}
+function verifierCompte(){if(!compteCree){alert('Crée d\'abord ton compte pour jouer !');return false;}return true;}
+function creerCompte(){
+  let nom=document.getElementById('nomJoueur').value.trim();
+  let tel=document.getElementById('telJoueur').value.trim();
+  let mdp=document.getElementById('mdpJoueur').value.trim();
+  if(!nom||!tel||!mdp){alert('Remplis nom, numéro et mot de passe');return;}
+  compteCree=true; soldeJoueur+=25;
+  document.getElementById('nomAffiche').innerText=nom;
+  document.getElementById('telAffiche').innerText=tel;
+  document.getElementById('boxCompte').style.display='none';
+  document.getElementById('boxCompteOk').style.display='block';
+  document.getElementById('msgPatron').innerHTML='Nouveau joueur '+nom+' a créé son compte - Bonus 25F offert';
+  maj();
+}
+function setMise(id,val){document.getElementById(id).value=val;}
+function depot(paye,recu){if(!verifierCompte())return; caisse+=paye; soldeJoueur+=recu; maj(); document.getElementById('msgPatron').innerHTML='Joueur a déposé '+paye+' - Ta caisse +'+paye+' - Il reçoit '+recu;}
+function jouerCartes(){
+  if(!verifierCompte())return;
+  let mise=parseInt(document.getElementById('miseCarte').value)||25;
+  if(mise<25){alert('Mise minimum 25F');return;}
+  if(soldeJoueur<mise){alert('Solde insuffisant. Dépose d\'abord');return;}
+  let j1=Math.floor(Math.random()*13)+1, j2=Math.floor(Math.random()*13)+1, j3=Math.floor(Math.random()*13)+1, ordi=Math.floor(Math.random()*13)+1;
+  document.getElementById('c1').innerText=j1;document.getElementById('c2').innerText=j2;document.getElementById('c3').innerText=j3;document.getElementById('cOrdi').innerText=ordi;
+  let pot=mise*3; soldeJoueur-=mise; caisse+=pot;
+  let maxJ=Math.max(j1,j2,j3);
+  if(ordi>=maxJ){revOrdi+=pot;document.getElementById('resCarte').innerHTML='👑 ORDI GAGNE ! '+ordi+' vs '+j1+'-'+j2+'-'+j3+'<br>Tu ramasses : <b>+'+pot+'F</b>';}
+  else{let brut=mise*4; let com=Math.round(brut*0.125); let net=brut-com; revCom+=com; caisse-=net; soldeJoueur+=net; document.getElementById('resCarte').innerHTML='🎉 Joueur gagne avec '+maxJ+' vs Ordi '+ordi+'<br>Il reçoit '+net+'F - Toi commission +'+com+'F';}
+  maj();
+}
+function jouer2D(){
+  if(!verifierCompte())return;
+  let mise=parseInt(document.getElementById('mise2d').value)||25; let choix=parseInt(document.getElementById('num2d').value);
+  if(mise<25){alert('Mise minimum 25F');return;} if(isNaN(choix)){alert('Choisis 00-99');return;} if(soldeJoueur<mise){alert('Dépose d\'abord');return;}
+  soldeJoueur-=mise; caisse+=mise; let tirage=Math.floor(Math.random()*100);
+  if(tirage===choix){let brut=mise*70; let com=Math.round(brut*0.125); let net=brut-com; revCom+=com; caisse-=net; soldeJoueur+=net; document.getElementById('res2d').innerHTML='Joueur gagne ! Tirage '+tirage+'<br>Il reçoit '+net+'F - Toi commission +'+com+'F';}
+  else{revOrdi+=mise; document.getElementById('res2d').innerHTML='Joueur perd. Tirage '+tirage+' - Toi tu gardes +'+mise+'F';}
+  maj();
+}
+function tournerRoue(){
+  if(!verifierCompte())return;
+  let mise=parseInt(document.getElementById('miseRoue').value)||25; let choix=parseInt(document.getElementById('numRoue').value);
+  if(mise<25){alert('Mise minimum 25F');return;} if(isNaN(choix)){alert('Choisis 0-36');return;} if(soldeJoueur<mise){alert('Dépose d\'abord');return;}
+  soldeJoueur-=mise; caisse+=mise; maj();
+  let tirage=Math.floor(Math.random()*37); degVal+=1800+tirage*10; document.getElementById('roue').style.transform='rotate('+degVal+'deg)';
+  setTimeout(()=>{document.getElementById('centreRoue').innerText=tirage;
+  if(tirage===choix){let brut=mise*30; let com=Math.round(brut*0.125); let net=brut-com; revCom+=com; caisse-=net; soldeJoueur+=net; document.getElementById('resRoue').innerHTML='Joueur gagne Roue ! Il reçoit '+net+'F - Toi commission +'+com+'F';}
+  else{revOrdi+=mise; document.getElementById('resRoue').innerHTML='Joueur perd. Tirage '+tirage+' - Toi tu gardes +'+mise+'F';} maj();},3000);
+}
+function retrait(){if(!verifierCompte())return; let m=parseInt(document.getElementById('montantRetrait').value); if(!m||soldeJoueur<m){alert('Solde insuffisant');return;} let frais=Math.round(m*0.15); let recu=m-frais; soldeJoueur-=m; revCom+=frais; caisse+=frais; document.getElementById('resRetrait').innerHTML='Joueur retire '+m+'F<br>Frais 15% : '+frais+'F pour toi<br>Il reçoit '+recu+'F'; maj();}
+maj();
+</script>
+</body>
+</html>
